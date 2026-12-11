@@ -20,7 +20,7 @@ using namespace DekiImu;
 
 extern "C"
 {
-    DEKI_IMU_API int DekiIMUEnsureRegistered(void)
+    DEKI_IMU_API int DekiIMUEnsureRegistered()
     {
         if (s_IMURegistered)
         {
@@ -31,11 +31,11 @@ extern "C"
         return ::DekiIMUGetAutoComponentCount();
     }
 
-    DEKI_PLUGIN_API const char* DekiPluginGetName(void)
+    DEKI_PLUGIN_API const char* DekiPluginGetName()
     {
         return "Deki IMU Package";
     }
-    DEKI_PLUGIN_API const char* DekiPluginGetVersion(void)
+    DEKI_PLUGIN_API const char* DekiPluginGetVersion()
     {
 #ifdef DEKI_PACKAGE_VERSION
         return DEKI_PACKAGE_VERSION;
@@ -43,15 +43,15 @@ extern "C"
         return "0.0.0-dev";
 #endif
     }
-    DEKI_PLUGIN_API int DekiPluginInit(void)
+    DEKI_PLUGIN_API int DekiPluginInit()
     {
         return 0;
     }
-    DEKI_PLUGIN_API void DekiPluginShutdown(void)
+    DEKI_PLUGIN_API void DekiPluginShutdown()
     {
         s_IMURegistered = false;
     }
-    DEKI_PLUGIN_API int DekiPluginGetComponentCount(void)
+    DEKI_PLUGIN_API int DekiPluginGetComponentCount()
     {
         return ::DekiIMUGetAutoComponentCount();
     }
@@ -59,7 +59,7 @@ extern "C"
     {
         return ::DekiIMUGetAutoComponentMeta(index);
     }
-    DEKI_PLUGIN_API void DekiPluginRegisterComponents(void)
+    DEKI_PLUGIN_API void DekiPluginRegisterComponents()
     {
         DekiIMUEnsureRegistered();
     }
